@@ -11,60 +11,63 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        canvas: "#070B14",
+        surface: "#0D1321",
+        elevated: "#131B2E",
+        "border-subtle": "rgba(148, 163, 184, 0.14)",
+        "border-strong": "rgba(148, 163, 184, 0.24)",
+        accent: {
+          DEFAULT: "#38BDF8", // Sky 400
+          hover: "#0EA5E9",   // Sky 500
+          muted: "#0284C7",   // Sky 600
+          teal: "#2DD4BF",    // Slate-Teal
+          emerald: "#34D399", // Emerald status
+        },
         cyber: {
-          background: "#020617", // slate-950 deep navy/black
-          navy: "#0a0f1d",
-          card: "#0d1424",
-          surface: "#111827",
-          border: "#1e293b",
-          charcoal: "#161b26",
-          "charcoal-dark": "#0e131d",
-          cyan: "#00f0ff",
-          "cyan-dim": "#0891b2",
-          "cyan-glow": "#22d3ee",
-          neon: "#00f0ff",
-          muted: "#94a3b8",
+          background: "#070B14",
+          navy: "#0D1321",
+          card: "#0D1321",
+          surface: "#131B2E",
+          border: "rgba(148, 163, 184, 0.14)",
+          cyan: "#38BDF8",
+          "cyan-dim": "#0284C7",
+          "cyan-glow": "#38BDF8",
+          muted: "#94A3B8",
         },
         slate: {
-          950: "#020617",
-        },
-        charcoal: {
-          700: "#334155",
-          800: "#1e293b",
-          900: "#0f172a",
-          950: "#080c14",
+          950: "#070B14",
         },
       },
       fontFamily: {
+        sans: [
+          "var(--font-sans)",
+          "Inter",
+          "system-ui",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif",
+        ],
         mono: [
+          "var(--font-mono)",
           "JetBrains Mono",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
           "Monaco",
           "Consolas",
-          "Liberation Mono",
-          "Courier New",
-          "monospace",
-        ],
-        terminal: [
-          "Courier New",
-          "VT323",
-          "ui-monospace",
-          "SFMono-Regular",
           "monospace",
         ],
       },
       boxShadow: {
-        "cyan-glow": "0 0 20px -5px rgba(0, 240, 255, 0.4)",
-        "cyan-sm": "0 0 10px -2px rgba(0, 240, 255, 0.3)",
-        "cyan-lg": "0 0 35px 2px rgba(0, 240, 255, 0.45)",
-        "charcoal-border": "0 0 0 1px #1e293b",
+        "subtle-card": "0 10px 30px -10px rgba(0, 0, 0, 0.5)",
+        "subtle-glow": "0 0 20px -5px rgba(56, 189, 248, 0.15)",
+        "border-glow": "0 0 0 1px rgba(56, 189, 248, 0.3), 0 8px 20px -4px rgba(56, 189, 248, 0.12)",
       },
       backgroundImage: {
-        "cyber-grid":
-          "radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px)",
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+        "subtle-grid":
+          "radial-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px)",
       },
     },
   },

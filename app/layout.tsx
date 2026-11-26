@@ -1,20 +1,36 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
 
 export const metadata: Metadata = {
   title: "Ahmed Oualid Bahri | AI Engineer & Full-Stack Developer",
   description:
-    "Portfolio of Ahmed Oualid Bahri - AI Engineer, Data Scientist, Full-Stack Developer, and Python Coach. Specialized in multimodal AI, temperature scaling calibration, and offline-first architectures.",
+    "Engineering portfolio of Ahmed Oualid Bahri — AI Engineer, Data Scientist, and Full-Stack Developer specializing in calibrated deep learning, medical computer vision, and resilient offline systems.",
   keywords: [
     "Ahmed Oualid Bahri",
     "AI Engineer",
     "Data Scientist",
     "Machine Learning",
     "Deep Learning",
+    "Multimodal AI",
     "Full-Stack Developer",
     "Python Coach",
-    "Multimodal AI",
-    "Next.js",
+    "Constantine",
+    "ENP Constantine",
   ],
   authors: [{ name: "Ahmed Oualid Bahri" }],
   creator: "Ahmed Oualid Bahri",
@@ -29,8 +45,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-300">
+    <html lang="en" className={`dark scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="font-sans bg-[#070B14] text-[#CBD5E1] antialiased selection:bg-sky-500/25 selection:text-sky-300 min-h-screen">
         {children}
       </body>
     </html>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Tier1Project } from "@/lib/data";
 import {
@@ -12,9 +11,7 @@ import {
   Cpu,
   Layers,
   AlertTriangle,
-  Flame,
   Camera,
-  ArrowRight,
   TrendingUp,
   ShieldAlert,
 } from "lucide-react";
@@ -48,63 +45,63 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-hidden"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden"
         >
-          {/* Backdrop with fade animation */}
+          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/85 backdrop-blur-md"
+            className="fixed inset-0 bg-[#070B14]/85 backdrop-blur-md"
           />
 
-          {/* Modal Dialog Card with spring scale & slide */}
+          {/* Modal Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ type: "spring", stiffness: 350, damping: 28 }}
-            className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-cyan-500/40 bg-slate-950 shadow-[0_0_35px_rgba(34,211,238,0.25)]"
+            className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#0A0F1D] shadow-2xl"
           >
-            {/* Terminal Window Header Bar */}
-            <div className="flex items-center justify-between border-b border-slate-800/90 bg-slate-900/90 px-6 py-3.5">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold">
+            {/* Header Bar */}
+            <div className="flex items-center justify-between border-b border-slate-800/90 bg-[#0D1321] px-6 py-3.5 select-none">
+              <div className="flex items-center gap-2 font-mono text-xs text-slate-300">
+                <span className="text-sky-400 font-bold uppercase tracking-wider">
                   [CASE_STUDY_INSPECTOR]
                 </span>
-                <span className="text-slate-600 font-mono">/</span>
-                <span className="font-mono text-xs text-slate-300 font-medium">{project.id}</span>
+                <span className="text-slate-600">/</span>
+                <span className="text-slate-400">{project.id}</span>
               </div>
 
               <button
                 onClick={onClose}
                 aria-label="Close modal"
-                className="rounded border border-slate-800 bg-slate-900 p-1.5 text-slate-400 transition-colors hover:border-cyan-400 hover:text-cyan-300"
+                className="rounded-lg border border-slate-800 bg-[#070B14] p-1.5 text-slate-400 transition-colors hover:border-slate-700 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Scrollable Modal Content */}
-            <div className="overflow-y-auto p-6 sm:p-8 space-y-8">
+            {/* Scrollable Content */}
+            <div className="overflow-y-auto p-6 sm:p-8 space-y-7">
               {/* Top Title & Links */}
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <span className="rounded border border-cyan-500/40 bg-cyan-950/40 px-3 py-0.5 font-mono text-xs text-cyan-300 font-semibold shadow-cyan-sm">
+                  <span className="rounded-md border border-sky-500/30 bg-sky-950/40 px-3 py-0.5 font-mono text-xs text-sky-300 font-semibold">
                     {project.category}
                   </span>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 rounded border border-cyan-400 bg-cyan-500 px-3.5 py-1.5 font-mono text-xs font-bold text-slate-950 hover:bg-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.5)] transition-all"
+                        className="flex items-center gap-1.5 rounded-xl bg-sky-500 px-3.5 py-1.5 font-mono text-xs font-bold text-slate-950 hover:bg-sky-400 transition-colors shadow-sm"
                       >
-                        <span>Launch Live System</span>
+                        <span>Launch System</span>
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
@@ -113,7 +110,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 rounded border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-300 hover:border-cyan-400 hover:text-cyan-300 transition-all"
+                        className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#0D1321] px-3.5 py-1.5 font-mono text-xs text-slate-200 hover:border-slate-500 hover:text-white transition-colors"
                       >
                         <Github className="h-3.5 w-3.5" />
                         <span>Source Code</span>
@@ -122,94 +119,94 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </div>
                 </div>
 
-                <h3 id="modal-title" className="text-2xl font-black text-white sm:text-3xl font-sans">
+                <h3 id="modal-title" className="text-2xl font-black text-white sm:text-3xl font-sans tracking-tight">
                   {project.title}
                 </h3>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-slate-300 leading-[1.65] font-sans">
                   {project.tagline}
                 </p>
               </div>
 
               {/* Highlights Pill Grid */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 font-mono text-xs tabular-nums">
                 {project.highlights.map((hl, i) => (
                   <div
                     key={i}
-                    className="rounded-lg border border-slate-800 bg-slate-900/60 p-3 font-mono text-xs"
+                    className="rounded-xl border border-slate-800 bg-[#070B14]/80 p-3 space-y-0.5"
                   >
-                    <div className="text-[10px] text-slate-400 uppercase">{hl.label}</div>
-                    <div className="mt-1 text-sm font-bold text-cyan-300">{hl.value}</div>
+                    <div className="text-[10px] text-slate-400 uppercase tracking-wider">{hl.label}</div>
+                    <div className="text-sm font-bold text-sky-400">{hl.value}</div>
                   </div>
                 ))}
               </div>
 
               {/* ========================================================== */}
-              {/* THE 3-PART TECHNICAL NARRATIVE: CHALLENGE -> SOLUTION -> RESULT */}
+              {/* 3-PART STRUCTURED NARRATIVE: CHALLENGE -> SOLUTION -> RESULT */}
               {/* ========================================================== */}
-              <div className="space-y-5">
-                <div className="font-mono text-xs text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                  <span className="text-cyan-400">//</span>
-                  <span>STRUCTURED_CASE_STUDY_NARRATIVE</span>
+              <div className="space-y-4">
+                <div className="font-mono text-xs text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                  <span className="text-sky-400">//</span>
+                  <span>STRUCTURED_ENGINEERING_POSTMORTEM</span>
                 </div>
 
-                {/* 1. THE CHALLENGE */}
-                <div className="rounded-xl border border-red-950/60 bg-red-950/10 p-5 space-y-2">
-                  <div className="flex items-center gap-2 font-mono text-xs font-bold text-red-400">
+                {/* 1. THE PROBLEM */}
+                <div className="rounded-xl border border-slate-800/80 bg-[#0D1321] p-5 space-y-2">
+                  <div className="flex items-center gap-2 font-mono text-xs font-bold text-amber-400">
                     <ShieldAlert className="h-4 w-4" />
-                    <span>PHASE 1: THE CHALLENGE</span>
+                    <span>PHASE 1: THE PROBLEM &amp; FAILURE MODES</span>
                   </div>
-                  <p className="text-xs leading-relaxed text-slate-200">
+                  <p className="text-xs leading-[1.65] text-slate-300 font-sans">
                     {project.challenge}
                   </p>
                 </div>
 
-                {/* 2. THE AI / TECHNICAL SOLUTION */}
-                <div className="rounded-xl border border-cyan-950/60 bg-cyan-950/10 p-5 space-y-3">
-                  <div className="flex items-center gap-2 font-mono text-xs font-bold text-cyan-400">
+                {/* 2. THE ENGINEERING SOLUTION */}
+                <div className="rounded-xl border border-slate-800/80 bg-[#0D1321] p-5 space-y-3">
+                  <div className="flex items-center gap-2 font-mono text-xs font-bold text-sky-400">
                     <Cpu className="h-4 w-4" />
-                    <span>PHASE 2: THE AI &amp; TECHNICAL SOLUTION</span>
+                    <span>PHASE 2: THE ENGINEERING SOLUTION</span>
                   </div>
-                  <p className="text-xs leading-relaxed text-slate-200">
+                  <p className="text-xs leading-[1.65] text-slate-300 font-sans">
                     {project.solution}
                   </p>
 
                   {/* Architecture breakdown */}
-                  <div className="pt-2 space-y-2">
-                    <div className="font-mono text-[11px] text-cyan-300/80 uppercase">
+                  <div className="pt-2 space-y-1.5">
+                    <div className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
                       Architectural Building Blocks:
                     </div>
                     {project.technicalArchitecture.map((arch, idx) => (
                       <div
                         key={idx}
-                        className="flex items-start gap-2.5 rounded border border-slate-800/80 bg-slate-900/60 p-2 text-xs text-slate-300 font-mono"
+                        className="flex items-start gap-2.5 rounded-lg border border-slate-800/60 bg-[#070B14]/80 p-2.5 text-xs text-slate-300 font-mono"
                       >
-                        <span className="font-bold text-cyan-400">[{idx + 1}]</span>
-                        <span>{arch}</span>
+                        <span className="font-bold text-sky-400">[{idx + 1}]</span>
+                        <span className="leading-snug">{arch}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* 3. THE RESULT */}
-                <div className="rounded-xl border border-emerald-950/60 bg-emerald-950/10 p-5 space-y-2">
+                {/* 3. THE MEASURED OUTCOME */}
+                <div className="rounded-xl border border-slate-800/80 bg-[#0D1321] p-5 space-y-2">
                   <div className="flex items-center gap-2 font-mono text-xs font-bold text-emerald-400">
                     <TrendingUp className="h-4 w-4" />
-                    <span>PHASE 3: THE RESULT &amp; MEASURED IMPACT</span>
+                    <span>PHASE 3: THE MEASURED OUTCOME &amp; IMPACT</span>
                   </div>
-                  <p className="text-xs leading-relaxed text-slate-200">
+                  <p className="text-xs leading-[1.65] text-slate-300 font-sans">
                     {project.result}
                   </p>
                 </div>
               </div>
 
-              {/* Screenshots Gallery (Screenshots only, no videos as required) */}
+              {/* Screenshots Gallery (16:10 aspect ratio, graceful fallback) */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                    <Camera className="h-4 w-4 text-cyan-400" />
-                    <span>SYSTEM SNAPSHOTS (SCREENSHOTS ONLY)</span>
+                    <Camera className="h-4 w-4 text-sky-400" />
+                    <span>SYSTEM SNAPSHOTS (3-VIEW GALLERY)</span>
                   </h4>
-                  <span className="font-mono text-[10px] text-slate-500">
+                  <span className="font-mono text-[10px] text-slate-400">
                     public/ asset slots
                   </span>
                 </div>
@@ -218,19 +215,19 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   {(project.images || project.screenshots || []).map((shot, idx) => (
                     <div
                       key={idx}
-                      className="relative aspect-video overflow-hidden rounded-lg border border-slate-800 bg-slate-900/80"
+                      className="relative aspect-[16/10] overflow-hidden rounded-xl border border-slate-800 bg-[#070B14]"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={shot}
                         alt={`${project.title} screenshot ${idx + 1}`}
-                        className="relative z-10 h-full w-full object-cover"
+                        className="relative z-10 h-full w-full object-cover object-top"
                         onError={(e) => {
                           (e.target as HTMLElement).style.display = "none";
                         }}
                       />
-                      <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-2 text-center font-mono text-[10px] text-slate-500 bg-slate-900/90">
-                        <Camera className="h-4 w-4 text-cyan-400 mb-1" />
+                      <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-2 text-center font-mono text-[10px] text-slate-400 bg-[#070B14]">
+                        <Camera className="h-4 w-4 text-sky-400 mb-1" />
                         <span>{shot}</span>
                       </div>
                     </div>
@@ -240,13 +237,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {/* Modal Footer Bar */}
-            <div className="flex items-center justify-between border-t border-slate-800 bg-slate-900/80 px-6 py-3">
-              <span className="font-mono text-[11px] text-slate-500">
-                Press [ESC] or click outside to dismiss
+            <div className="flex items-center justify-between border-t border-slate-800 bg-[#0D1321] px-6 py-3">
+              <span className="font-mono text-[11px] text-slate-400">
+                Press [ESC] or click backdrop to dismiss
               </span>
               <button
                 onClick={onClose}
-                className="rounded border border-slate-700 bg-slate-800 px-4 py-1.5 font-mono text-xs text-slate-300 hover:border-cyan-400 hover:text-cyan-300 transition-colors"
+                className="rounded-lg border border-slate-700 bg-slate-800 px-4 py-1.5 font-mono text-xs text-slate-300 hover:border-slate-500 hover:text-white transition-colors"
               >
                 Close Inspector
               </button>
